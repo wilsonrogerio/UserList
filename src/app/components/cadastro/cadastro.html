@@ -1,0 +1,78 @@
+<div fxLayout="row" fxLayoutAlign="center">
+  <div fxLayout="column" fxFlex="800px">
+    <form (ngSubmit)="CreateClient()" #cadastroForm="ngForm">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>Dados Pessoais</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div fxLayout="row" fxLayoutAlign="start" fxLayoutGap="16px">
+            <mat-form-field fxFlex>
+              <mat-label>Nome :</mat-label>
+              <input type="text" placeholder="Digite seu nome" matInput name="nome" [(ngModel)]="cliente$.nome"
+                required>
+            </mat-form-field>
+          </div>
+          <div fxLayout="row" fxLayoutAlign="start" fxLayoutGap="16px">
+            <mat-form-field fxFlex>
+              <mat-label>Email:</mat-label>
+              <input type="text" placeholder="Digite seu email" matInput name="email" [(ngModel)]="cliente$.email"
+                required>
+            </mat-form-field>
+          </div>
+          <div fxLayout="row" fxLayoutAlign="start" fxLayoutGap="16px">
+            <mat-form-field fxFlex="25%">
+              <mat-label>Cpf:</mat-label>
+              <input type="text" placeholder="Digite seu Cpf" matInput name="cpf" mask="000.000.000-00"
+                [(ngModel)]="cliente$.cpf" required>
+            </mat-form-field>
+          </div>
+          <div fxLayout="row" fxLayoutAlign="start" fxLayoutGap="16px">
+            <mat-form-field fxFlex="25%">
+              <mat-label>Data de nascimento:</mat-label>
+              <input type="date" placeholder="" matInput name="dataNascimento" [(ngModel)]="cliente$.dataNascimento"
+                required>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Estado</mat-label>
+              <mat-select [(ngModel)]="cliente$.uf" #estado="ngModel" name="uf"
+                (selectionChange)="buscarMunicipio($event)" [(value)]="cliente$.uf" required>
+                @for (UF of estados; track UF) {
+                <mat-option [value]="UF.sigla">{{UF.nome}} - {{UF.sigla}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+            <mat-form-field>
+              <mat-label>Municipio</mat-label>
+              <mat-select [(ngModel)]="cliente$.municipio" #municipio="ngModel" name="municipio"
+                [(value)]="cliente$.municipio" required>
+                @for (MU of municipios; track MU) {
+                <mat-option [value]="MU.nome">{{MU.nome}}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </mat-card-content>
+        <mat-card-actions>
+          @if (!atualizando) {
+          <button mat-flat-button [disabled]="cadastroForm.invalid">
+            <mat-icon>save</mat-icon>
+            Salvar
+          </button>
+          }
+          @else{
+          <button mat-flat-button>
+            <mat-icon>refresh</mat-icon>
+            Atualizar
+          </button>
+          }
+          <button mat-flat-button>
+            <mat-icon>backspace</mat-icon>
+            limpar
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </form>
+
+  </div>
+</div>

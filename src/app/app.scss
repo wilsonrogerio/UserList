@@ -1,0 +1,19 @@
+.example-spacer {
+  flex: 1 1 auto;
+}
+
+.tool-bar {
+  // background-color: var(--mat-sys--container);
+  background: var(--mat-sys-primary-container);
+  // border-bottom: 20px;
+  // margin-top: 10px;
+}
+
+.app {
+  max-width: 80%;
+  margin: 0 auto;
+}
+
+.content {
+  margin-top: 100px;
+}

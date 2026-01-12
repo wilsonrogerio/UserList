@@ -1,0 +1,13 @@
+.consulta {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+
+  &__buscador {
+    margin: 20px;
+  }
+
+  &__resultado {
+    margin: 10px;
+  }
+}
